@@ -600,6 +600,198 @@ body[data-light="warm"] {
 .cap-go { min-width: 150px; }
 .cap-guide path.found { stroke: #ffffff; stroke-dasharray: none; stroke-width: 2.5; }
 .cap-ring.done .fg { stroke: #7fcf8a; }
+
+/* =====================================================================
+ * 棚のデザインプリセット（body[data-shelf]）
+ * 既定の CLASSIC WOOD は上の実写の木の棚そのもの。ほかのプリセットは、壁・棚板・柱・照明の色だけを上書きする。
+ * 缶の画像には触らない（上に重ねる陰と光の強さ・色だけを変える）。
+ * ===================================================================== */
+.can-shade { opacity: calc(var(--shade-o, 1) * var(--p-shade, 1)); }
+.can-glow {
+  opacity: calc(var(--lit, .6) * var(--cglow-o, 1) * var(--p-cglow, 1));
+  background: radial-gradient(ellipse 80% 13% at 50% 0%, rgba(var(--p-cglow-rgb, 255, 200, 130), .42), rgba(var(--p-cglow-rgb, 255, 170, 90), .1) 60%, rgba(var(--p-cglow-rgb, 255, 160, 80), 0) 100%);
+}
+.shelf-viewport, .wall, .board-front, .top-frame, .plinth, .pillar, .glow, .film, .edge-shade { transition: background .45s ease, opacity .45s ease, filter .45s ease; }
+
+/* ---------- WHITE GALLERY：白い壁に薄い白の棚板。装飾は消して、缶が主役 ---------- */
+body[data-shelf="white"] { --p-shade: .55; --p-cglow: .45; --p-cglow-rgb: 255, 252, 245; }
+body[data-shelf="white"] .shelf-viewport { background: #e9e8e4; }
+body[data-shelf="white"] .wall {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, .07) 0, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .05) 100%),
+    linear-gradient(#efeeea, #e6e5e0);
+}
+body[data-shelf="white"] .board-front {
+  background: linear-gradient(to bottom, #ffffff 0, #f6f5f2 30%, #dedcd6 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .1); height: calc(var(--board-front) * .55); filter: none;
+}
+body[data-shelf="white"] .top-frame { background: linear-gradient(#f4f3ef, #e2e0da); filter: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+body[data-shelf="white"] .plinth { background: linear-gradient(#e4e2dd, #d6d4ce); }
+body[data-shelf="white"] .pillar { display: none; }
+body[data-shelf="white"] .glow { opacity: calc(.18 * var(--glow-o, 1)); filter: grayscale(1) brightness(1.4); }
+body[data-shelf="white"] .film { opacity: calc(.05 * var(--film-o, 1)); }
+body[data-shelf="white"] .edge-shade { opacity: .15; }
+body[data-shelf="white"] .can-back { opacity: .25; }
+body[data-shelf="white"] .can-shadow { opacity: .55; }
+body[data-shelf="white"] .tier-count { color: #7d7466; text-shadow: none; }
+
+/* ---------- INDUSTRIAL：コンクリートの壁に、黒い金属の棚とパイプの柱。照明は白〜寒色 ---------- */
+body[data-shelf="industrial"] { --p-shade: .95; --p-cglow: .8; --p-cglow-rgb: 220, 232, 255; }
+body[data-shelf="industrial"] .shelf-viewport { background: #3e3f40; }
+body[data-shelf="industrial"] .wall {
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, .45) 0, rgba(0, 0, 0, .08) 10%, rgba(0, 0, 0, .1) 55%, rgba(0, 0, 0, .42) 100%),
+    url("data:image/jpeg;base64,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") var(--tx, 0px) 0 / 384px 384px;
+}
+body[data-shelf="industrial"] .board-front {
+  background: linear-gradient(to bottom, #9aa1a8 0, #4b5056 6%, #2b2e32 35%, #1c1e21 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .6); height: calc(var(--board-front) * .62);
+}
+body[data-shelf="industrial"] .top-frame { background: linear-gradient(#3a3d41, #1c1e21); }
+body[data-shelf="industrial"] .plinth { background: linear-gradient(#2b2e32, #141517); }
+body[data-shelf="industrial"] .pillar {
+  width: calc(var(--pillar-w) * .7);
+  background: linear-gradient(to right, #121315 0, #3c4045 30%, #7d848c 48%, #3c4045 62%, #121315 100%);
+}
+body[data-shelf="industrial"] .pillar.left { left: calc(var(--pillar-w) * .15); }
+body[data-shelf="industrial"] .pillar.right { right: calc(var(--pillar-w) * .15); }
+body[data-shelf="industrial"] .glow { filter: hue-rotate(185deg) saturate(.35) brightness(1.1); opacity: calc(.55 * var(--glow-o, 1)); }
+body[data-shelf="industrial"] .film { opacity: calc(.16 * var(--film-o, 1)); }
+
+/* ---------- ART CUBE：缶ごとに独立した区画（ニッチ）と、区画ごとの照明 ---------- */
+body[data-shelf="cube"] { --p-shade: .7; --p-cglow: 1.5; --p-cglow-rgb: 255, 236, 205; }
+body[data-shelf="cube"] .wall { filter: none; }
+body[data-shelf="cube"] .shelf-viewport { background: #26282c; }
+body[data-shelf="cube"] .wall {
+  /* 区画の配置は缶と同じ間隔（--pitch）。区画のあいだは壁、区画の中は奥に向かって暗く、左右の内側に陰 */
+  left: calc(var(--pad-l) - var(--gap) / 2); right: auto; width: calc(var(--pitch) * var(--n));
+  background:
+    linear-gradient(to right, #2c2e33 0, #2c2e33 9%, rgba(0, 0, 0, .55) 9%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(0, 0, 0, .55) 91%, #2c2e33 91%) 0 0 / var(--pitch) 100% repeat-x,
+    linear-gradient(to bottom, #2c2e33 0, #2c2e33 7%, #040405 7%, #0e0f11 35%, #1a1b1e 100%) 0 0 / var(--pitch) 100% repeat-x;
+}
+body[data-shelf="cube"] .board-front {
+  background: linear-gradient(to bottom, #4a4d53 0, #2f3136 8%, #2a2c31 100%);
+  box-shadow: none; filter: none;
+}
+body[data-shelf="cube"] .top-frame { background: #2c2e33; box-shadow: none; filter: none; }
+body[data-shelf="cube"] .plinth { background: #2c2e33; }
+body[data-shelf="cube"] .pillar { background: #26282c; box-shadow: none; filter: none; }
+body[data-shelf="cube"] .glow { display: none; }
+body[data-shelf="cube"] .spots { opacity: calc(.95 * var(--spot-o, 1)); }
+body[data-shelf="cube"] .film { opacity: calc(.1 * var(--film-o, 1)); }
+body[data-shelf="cube"] .can-back { opacity: .35; }
+
+/* ---------- 設定：シェルフデザインの選択 ---------- */
+.preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.preset-card { display: block; text-align: left; border-radius: 12px; padding: 0; overflow: hidden; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 220, 170, .12); transition: box-shadow .2s ease, transform .15s ease; }
+.preset-card svg { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.preset-card b { display: block; padding: 8px 10px 0; font-size: 12px; letter-spacing: .08em; color: #fbeedb; }
+.preset-card small { display: block; padding: 2px 10px 9px; font-size: 10.5px; line-height: 1.4; color: #a98c66; }
+.preset-card[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 3px rgba(232, 183, 101, .18); }
+.preset-card[aria-selected="true"] b::after { content: " ✓"; color: var(--gold); }
+.preset-card:active { transform: scale(.98); }
+@media (min-width: 700px) { .preset-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* =====================================================================
+ * 鑑賞モード（.gal）：缶を一つの作品として見せる。背景は 3 枚を重ね、スタイルの切り替えはクロスフェード
+ * --floor-y：床（缶の接地）の高さ、--can-w / --can-h：表示中の缶の大きさ（JS で設定）
+ * ===================================================================== */
+.gal {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #000;
+  opacity: 0; transition: opacity .32s ease; touch-action: none; user-select: none; -webkit-user-select: none;
+  --floor-y: 76vh; --can-w: 30vw; --can-h: 50vh;
+  --ui: rgba(255, 255, 255, .88); --ui-bg: rgba(255, 255, 255, .1); --ui-line: rgba(255, 255, 255, .18); --cap: rgba(255, 255, 255, .78); --cap-2: rgba(255, 255, 255, .48);
+}
+.gal.open { opacity: 1; }
+.gal-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.gal[data-style="dark"] .gal-bg[data-bg="dark"], .gal[data-style="white"] .gal-bg[data-bg="white"], .gal[data-style="color"] .gal-bg[data-bg="color"] { opacity: 1; }
+
+/* DARK GALLERY：黒の空間。上からのスポットライトが缶と床を照らす */
+.gal-bg[data-bg="dark"] {
+  background:
+    radial-gradient(ellipse calc(var(--can-w) * 1.6) calc(var(--can-w) * .32) at 50% var(--floor-y), rgba(255, 246, 232, .16), rgba(255, 246, 232, 0) 100%),
+    radial-gradient(ellipse 55% 60% at 50% 38%, rgba(70, 66, 62, .55), rgba(0, 0, 0, 0) 70%),
+    linear-gradient(to bottom, #050505 0, #0d0d0e calc(var(--floor-y) - 1px), #121213 var(--floor-y), #070707 100%);
+}
+/* WHITE STUDIO：継ぎ目のない白い背景紙。床に向かってわずかにグレー */
+.gal-bg[data-bg="white"] {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 75%),
+    linear-gradient(to bottom, #f3f2ef 0, #efede9 calc(var(--floor-y) - 6vh), #e9e6e1 var(--floor-y), #dedad3 100%);
+}
+/* COLOR STUDIO：缶の代表色から作った壁と床（--gc-*） */
+.gal-bg[data-bg="color"] {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 40%, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 75%),
+    linear-gradient(to bottom, var(--gc-wall, #c9b9a5) 0, var(--gc-wall2, #b5a38c) var(--floor-y), var(--gc-floor, #a08d76) var(--floor-y), var(--gc-wall2, #8e7b65) 100%);
+}
+/* スポットライトの光の筋（DARK だけ） */
+.gal-beam {
+  position: absolute; left: 50%; top: -5vh; width: calc(var(--can-w) * 2.4); height: calc(var(--floor-y) + 5vh);
+  transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: linear-gradient(to bottom, rgba(255, 244, 226, .1), rgba(255, 244, 226, .025) 85%, rgba(255, 244, 226, 0));
+  clip-path: polygon(44% 0, 56% 0, 96% 100%, 4% 100%); filter: blur(28px);
+}
+.gal[data-style="dark"] .gal-beam { opacity: 1; }
+/* 接地影：缶の幅から大きさを決める */
+.gal-shadow {
+  position: absolute; left: 50%; top: var(--floor-y); width: calc(var(--can-w) * 1.35); height: calc(var(--can-w) * .2);
+  transform: translate(-50%, -52%); pointer-events: none; transition: opacity .5s ease;
+  background:
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 100%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 100%);
+}
+.gal[data-style="white"] .gal-shadow { opacity: .45; }
+.gal[data-style="color"] .gal-shadow { opacity: .6; }
+.gal-img, .gal-refl { position: absolute; display: block; object-fit: fill; pointer-events: none; transition: opacity .26s ease, transform .26s ease; }
+.gal-img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+/* 床への映り込み（上下反転して、床に近いところだけ薄く） */
+.gal-refl {
+  transform: scaleY(-1); transform-origin: 50% 0; opacity: .16;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .9) 0, rgba(0, 0, 0, 0) 32%); mask-image: linear-gradient(to top, rgba(0, 0, 0, .9) 0, rgba(0, 0, 0, 0) 32%);
+}
+.gal[data-style="white"] .gal-refl { opacity: .07; }
+.gal[data-style="color"] .gal-refl { opacity: .12; }
+.gal:not(.ready) .gal-img, .gal:not(.ready) .gal-refl, .gal.switching .gal-img, .gal.switching .gal-refl { opacity: 0; }
+.gal.switching .gal-img { transform: scale(.985); }
+
+/* 缶の下の小さな名前 */
+.gal-caption {
+  position: absolute; left: 8%; right: 8%; top: calc(var(--floor-y) + min(9vh, 70px)); text-align: center; pointer-events: none;
+  display: flex; flex-direction: column; gap: 4px; transition: color .6s ease, opacity .26s ease;
+}
+.gal.switching .gal-caption { opacity: 0; }
+.gal-name { font-size: 13px; letter-spacing: .14em; color: var(--cap); font-weight: 600; }
+.gal-brewery { font-size: 10.5px; letter-spacing: .2em; color: var(--cap-2); text-transform: uppercase; }
+.gal[data-style="white"] { --ui: #2f2b26; --ui-bg: rgba(0, 0, 0, .05); --ui-line: rgba(0, 0, 0, .12); --cap: #3a352f; --cap-2: #8a8378; }
+.gal[data-style="color"] { --ui: var(--gc-ink, #2b241c); --ui-bg: rgba(255, 255, 255, .28); --ui-line: rgba(0, 0, 0, .12); --cap: var(--gc-ink, #2b241c); --cap-2: rgba(0, 0, 0, .5); }
+
+/* 操作部品（タップで表示・非表示） */
+.gal-ui { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s ease; }
+.gal.ui-hidden .gal-ui { opacity: 0; }
+.gal.ui-hidden .gal-ui * { pointer-events: none !important; }
+.gal-ui button { pointer-events: auto; color: var(--ui); transition: color .6s ease, background .6s ease; }
+.gal-x {
+  position: absolute; top: calc(var(--safe-t) + 12px); right: 14px; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line); font-size: 16px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.gal-nav { position: absolute; top: calc(var(--floor-y) - var(--can-h) / 2 - 28px); width: 44px; height: 56px; font-size: 34px; line-height: 1; opacity: .7; }
+.gal-nav.prev { left: 6px; } .gal-nav.next { right: 6px; }
+.gal-nav[hidden] { display: none; }
+.gal-styles {
+  position: absolute; left: 50%; bottom: calc(var(--safe-b) + 18px); transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap;
+}
+.gal-style { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 10.5px; letter-spacing: .1em; font-weight: 600; opacity: .62; }
+.gal-style i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .5); }
+.gal-style[data-style="dark"] i { background: #111; }
+.gal-style[data-style="white"] i { background: #f3f1ec; }
+.gal-style[data-style="color"] i { background: conic-gradient(#e66, #eb5, #6c8, #59e, #c6d, #e66); }
+.gal-style[aria-selected="true"] { opacity: 1; background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line); }
+@media (max-width: 440px) { .gal-styles { gap: 2px; } .gal-style { padding: 8px 9px; font-size: 9px; letter-spacing: .04em; gap: 5px; } .gal-style i { width: 8px; height: 8px; } }
+@media (hover: hover) { .gal-nav:hover { opacity: 1; } }
+.gal-open { margin-top: 12px; }
 </style>
 </head>
 <body data-view="shelf">
@@ -3780,7 +3972,10 @@ body[data-light="warm"] {
   /* 表示設定（端末ごと） */
   const SETTINGS_KEY = 'canshelf.settings';
   const BRIGHTNESS_DEFAULT = 1.3;
-  NS.settings = { normalize: true, lighting: true, brightness: BRIGHTNESS_DEFAULT, density: 'std', light: 'standard', v: 2 };
+  NS.settings = { normalize: true, lighting: true, brightness: BRIGHTNESS_DEFAULT, density: 'std', light: 'standard', v: 2,
+    shelf: 'wood',          // 棚のデザインプリセット（既存ユーザーは今までの木の棚のまま）
+    presetVals: {},         // プリセットごとに覚えておく調整値 { wood: { light, density, brightness }, ... }
+    gallery: 'dark' };      // 鑑賞モードで最後に選んだスタイル
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
     // v2：缶の明るさの初期値を引き上げた（1.15 → 1.3）。以前の保存値は新しい初期値に置き換える
@@ -3792,6 +3987,91 @@ body[data-light="warm"] {
   NS.data = { IMAGE_FIELDS, saveSettings, perTier, reflow, load, save, reset, toPlacements, rng, localToday };
 })(window.CanShelf = window.CanShelf || {});
 
+/* presets.js */
+/* 見せ方のプリセット：棚のデザイン（シェルフデザイン）と、鑑賞モードのスタイル。
+ * 追加するときは、ここに 1 件足して、styles.css に body[data-shelf="キー"] / .gal[data-style="キー"] の見た目を書く。
+ * 缶の画像そのものには触らない（照明・背景・棚の素材だけを変える）。 */
+(function (NS) {
+  'use strict';
+
+  // 小さな見本（設定画面のプレビュー）。缶は色違いの角丸の長方形で表す
+  const CANS = ['#e8b84a', '#c94f4f', '#4f86c9', '#7fb069', '#d98cc4', '#efe6d2'];
+  const cansRow = (y, h, x0, step, w, n, shadow) => Array.from({ length: n }, (_, i) =>
+    `${shadow ? `<ellipse cx="${x0 + i * step + w / 2}" cy="${y + h}" rx="${w * 0.62}" ry="1.6" fill="${shadow}"/>` : ''}<rect x="${x0 + i * step}" y="${y}" width="${w}" height="${h}" rx="1.6" fill="${CANS[(i + Math.round(y)) % CANS.length]}"/>`).join('');
+  const svg = (body) => `<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+
+  const SHELF = {
+    wood: {
+      label: 'CLASSIC WOOD', sub: 'クラフトビールバーのような温かみ',
+      defaults: { light: 'standard' },
+      // 照明：段ごとに不揃いな暖色のダウンライト
+      spot: { mode: 'random', inner: '255,198,128', outer: '255,160,80', a: 0.4 },
+      preview: svg(`<rect width="120" height="80" fill="#3a2212"/>
+        <rect y="30" width="120" height="4" fill="#8a5a2e"/><rect y="62" width="120" height="4" fill="#8a5a2e"/>
+        <rect width="6" height="80" fill="#5a3516"/><rect x="114" width="6" height="80" fill="#5a3516"/>
+        <ellipse cx="34" cy="4" rx="16" ry="18" fill="#ffb466" opacity=".25"/><ellipse cx="86" cy="36" rx="16" ry="18" fill="#ffb466" opacity=".22"/>
+        ${cansRow(12, 18, 12, 17, 11, 6)}${cansRow(44, 18, 12, 17, 11, 6)}`),
+    },
+    white: {
+      label: 'WHITE GALLERY', sub: '現代美術館のようなミニマルな白',
+      defaults: { light: 'bright' },
+      spot: { mode: 'even', inner: '255,255,255', outer: '255,250,240', a: 0.22 },
+      preview: svg(`<rect width="120" height="80" fill="#ecebe7"/>
+        <rect y="30" width="120" height="2" fill="#ffffff"/><rect y="32" width="120" height="1.5" fill="#cfcdc7"/>
+        <rect y="62" width="120" height="2" fill="#ffffff"/><rect y="64" width="120" height="1.5" fill="#cfcdc7"/>
+        ${cansRow(12, 18, 14, 17, 11, 6, 'rgba(0,0,0,.12)')}${cansRow(44, 18, 14, 17, 11, 6, 'rgba(0,0,0,.12)')}`),
+    },
+    industrial: {
+      label: 'INDUSTRIAL', sub: 'コンクリートと金属のブルワリー',
+      defaults: { light: 'standard' },
+      spot: { mode: 'even', inner: '226,236,255', outer: '190,205,230', a: 0.3 },
+      preview: svg(`<rect width="120" height="80" fill="#6b6b69"/>
+        <rect width="120" height="80" fill="#000" opacity=".12"/>
+        <rect y="30" width="120" height="3.5" fill="#2a2c2f"/><rect y="30" width="120" height=".8" fill="#8a9096"/>
+        <rect y="62" width="120" height="3.5" fill="#2a2c2f"/><rect y="62" width="120" height=".8" fill="#8a9096"/>
+        <rect x="3" width="3.5" height="80" fill="#1d1f22"/><rect x="113.5" width="3.5" height="80" fill="#1d1f22"/>
+        ${cansRow(12, 18, 12, 17, 11, 6)}${cansRow(44, 18, 12, 17, 11, 6)}`),
+    },
+    cube: {
+      label: 'ART CUBE', sub: '一本ずつ照らす、コレクションギャラリー',
+      defaults: { light: 'dark' },   // 1段の本数は変えない（段の組み方＝並びを崩さないため）
+      // 照明：缶ひとつにつき 1 灯（棚の区画の真上）
+      spot: { mode: 'slot', inner: '255,240,214', outer: '255,220,170', a: 0.8 },
+      preview: svg(`<rect width="120" height="80" fill="#25272b"/>
+        ${[0, 1, 2, 3].map((i) => [6, 44].map((y) => `<rect x="${8 + i * 27}" y="${y}" width="22" height="30" rx="1" fill="#101113"/>
+          <ellipse cx="${19 + i * 27}" cy="${y + 2}" rx="9" ry="14" fill="#ffe8c4" opacity=".16"/>
+          <rect x="${14.5 + i * 27}" y="${y + 12}" width="9" height="16" rx="1.4" fill="${CANS[(i + y) % CANS.length]}"/>`).join('')).join('')}`),
+    },
+  };
+
+  const GALLERY = {
+    dark: { label: 'DARK GALLERY', sub: '黒の空間にスポットライト' },
+    white: { label: 'WHITE STUDIO', sub: '柔らかい光の商品撮影' },
+    color: { label: 'COLOR STUDIO', sub: '缶の色を背景に' },
+  };
+
+  const shelfKey = () => (SHELF[NS.settings.shelf] ? NS.settings.shelf : 'wood');
+  const galleryKey = () => (GALLERY[NS.settings.gallery] ? NS.settings.gallery : 'dark');
+
+  /* 棚のプリセットを切り替える。切り替える前の調整値はそのプリセットに保存し、
+   * 切り替え先に保存した値があればそれを、なければ切り替え先の初期値を使う */
+  const ADJ = ['light', 'density', 'brightness'];
+  function switchShelf(next) {
+    if (!SHELF[next]) return false;
+    const s = NS.settings, cur = shelfKey();
+    if (next === cur) return false;
+    s.presetVals = s.presetVals || {};
+    s.presetVals[cur] = Object.fromEntries(ADJ.map((k) => [k, s[k]]));
+    const saved = s.presetVals[next];
+    const base = { light: 'standard', density: 'std', brightness: 1.3, ...SHELF[next].defaults };
+    ADJ.forEach((k) => { s[k] = saved && saved[k] != null ? saved[k] : base[k]; });
+    s.shelf = next;
+    NS.data.saveSettings();
+    return true;
+  }
+
+  NS.presets = { SHELF, GALLERY, shelfKey, galleryKey, switchShelf };
+})(window.CanShelf = window.CanShelf || {});
 /* canArt.js */
 /* 仮の缶画像（背景透過）を Canvas で生成する。
  * STEP 2 以降は、背景除去済みの実写画像（cutoutImagePath）に置き換わる。 */
@@ -6821,7 +7101,9 @@ body[data-light="warm"] {
       // 横幅に N 本がちょうど収まる缶の幅（左右の柱と余白を除く）。間隔は缶幅の 9%
       const inner = vpW - pillarW * 2;
       const pitch = Math.floor(inner / (N + 0.6));
-      const canW = Math.round(pitch / 1.13);   // 缶どうしの間隔は缶幅の約13%
+      // 缶どうしの間隔は缶幅の約13%。ART CUBE は区画ごとに見せるので、間を広く取る
+      const spread = NS.presets && NS.presets.shelfKey() === 'cube' ? 1.45 : 1.13;
+      const canW = Math.round(pitch / spread);
       const gap = pitch - canW;
       const canH = Math.round(canW / NS.canArt.ASPECT);           // 350ml 缶の比率（缶の縦横比は本数に関係なく一定）
       // 棚は実写素材（参考写真から切り出し）を、缶の間隔に合わせた倍率 k で拡大縮小して貼る
@@ -6852,8 +7134,10 @@ body[data-light="warm"] {
       const m = this.m = this.metrics();
       const s = this.root.style;
       Object.entries({ topFrame: m.topFrame, rowH: m.rowH, boardFront: m.boardFront, boardTop: m.boardTop,
-        canW: m.canW, canH: m.canH, pillarW: m.pillarW, plinth: m.plinth, tileW: m.tileW, bandH: m.bandH })
+        canW: m.canW, canH: m.canH, pillarW: m.pillarW, plinth: m.plinth, tileW: m.tileW, bandH: m.bandH,
+        pitch: m.pitch, padL: m.padL, gap: m.gap })
         .forEach(([k, v]) => s.setProperty('--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()), v + 'px'));
+      s.setProperty('--n', m.N);
       this._buildCabinet();
       this.layer.classList.add('no-anim');
       this.render();
@@ -6906,29 +7190,44 @@ body[data-light="warm"] {
     /* ---------- 照明（レイヤー2：棚全体） ----------
      * 各段の上に、間隔と強さが少し不揃いなダウンライトを配置（規則的すぎるとCGっぽく見えるため）。
      * 缶はその位置に応じた明るさ（--lit）を受け取り、缶の上部が暖色に照らされる。 */
+    /* 照明の並び方は、棚のデザイン（NS.presets）ごとに違う
+     *  random：間隔と強さが少し不揃いなダウンライト（木の棚）
+     *  even  ：等間隔のライン照明（白・インダストリアル）
+     *  slot  ：缶の区画ごとに 1 灯（ART CUBE） */
+    _spotCfg() { return (NS.presets && NS.presets.SHELF[NS.presets.shelfKey()].spot) || { mode: 'random', inner: '255,198,128', outer: '255,160,80', a: 0.4 }; }
     _spots(t, width) {
       const r = NS.data.rng(97 + t * 31);
       const out = [];
-      const p = (this.m && this.m.pitch) || 90;   // 照明の間隔とたまりの大きさは缶の間隔に比例させる
-      for (let x = p * (0.6 + r()); x < width + p * 3; x += p * (2.6 + r() * 1.1)) out.push({ x, a: 0.72 + r() * 0.28 });
+      const m = this.m, p = (m && m.pitch) || 90;   // 照明の間隔とたまりの大きさは缶の間隔に比例させる
+      const mode = this._spotCfg().mode;
+      if (mode === 'slot') for (let i = 0; i < m.N; i++) out.push({ x: m.padL + i * p + m.canW / 2, a: 1, w: 0.62 });
+      else if (mode === 'even') for (let x = p * 1.2; x < width + p * 3; x += p * 2.4) out.push({ x, a: 0.9, w: 1.9 });
+      else for (let x = p * (0.6 + r()); x < width + p * 3; x += p * (2.6 + r() * 1.1)) out.push({ x, a: 0.72 + r() * 0.28, w: 1.7 });
       return out;
     }
     _buildSpots(width) {
       if (width <= this._spotsW) return;
       this._spotsW = width + 600;
       this.spotList = [];
+      const c = this._spotCfg();
       this.cabinet.querySelectorAll('.tier').forEach((tier, t) => {
         const list = this._spots(t, this._spotsW);
         this.spotList[t] = list;
         tier.querySelector('.spots').style.backgroundImage = list.map((s) =>
-          `radial-gradient(ellipse ${Math.round(this.m.pitch * 1.7)}px 105% at ${s.x.toFixed(0)}px -6%, rgba(255,198,128,${(0.4 * s.a).toFixed(3)}), rgba(255,160,80,${(0.12 * s.a).toFixed(3)}) 52%, rgba(255,150,70,0) 80%)`).join(',');
+          `radial-gradient(ellipse ${Math.round(this.m.pitch * s.w)}px 105% at ${s.x.toFixed(0)}px -6%, rgba(${c.inner},${(c.a * s.a).toFixed(3)}), rgba(${c.outer},${(0.3 * c.a * s.a).toFixed(3)}) 52%, rgba(${c.outer},0) 80%)`).join(',');
       });
     }
     lightAt(t, x) {
       const list = (this.spotList && this.spotList[t]) || [];
       let v = 0;
-      for (const s of list) { const d = (x - s.x) / (this.m.pitch * 1.7); v = Math.max(v, s.a * Math.exp(-d * d)); }
+      for (const s of list) { const d = (x - s.x) / (this.m.pitch * s.w); v = Math.max(v, s.a * Math.exp(-d * d)); }
       return 0.35 + 0.65 * v;
+    }
+    /* 棚のデザインを切り替えたとき：照明を作り直し、缶ごとの当たり方も更新する */
+    refreshLook() {
+      this._spotsW = 0; this._w = 0;
+      this._setContentWidth(this.state.tiers);
+      this.render();
     }
 
     _setContentWidth(tiers) {
@@ -8014,15 +8313,27 @@ body[data-light="warm"] {
 
   /* 詳細用（縦1400px）。直近の数本だけ保持し、それより古いものは解放する */
   const detailURLs = [];
+  /* 高解像度（詳細・鑑賞用）の画像：作るのに時間がかかるので、直近の数本だけ覚えておく */
+  const detailPending = new Map();
+  async function detailURL(c) {
+    const id = c.id, rev = c.toneRev + '#' + NS.settings.brightness + NS.settings.normalize;
+    const hit = detailURLs.find((d) => d.id === id && d.rev === rev);
+    if (hit) return hit.url;
+    const key = id + '|' + rev;
+    if (detailPending.has(key)) return detailPending.get(key);
+    const pr = NS.images.canURL(c, 'l').then((url) => {
+      detailPending.delete(key);
+      detailURLs.push({ id, url, rev });
+      while (detailURLs.length > 8) NS.tone.release(detailURLs.shift().url);
+      return url;
+    }, (e) => { detailPending.delete(key); throw e; });
+    detailPending.set(key, pr);
+    return pr;
+  }
   async function loadDetailArt(id, img) {
     const c = byId(id);
     if (!c || !NS.images.isSeed(c)) return;
-    const hit = detailURLs.find((d) => d.id === id && d.rev === c.toneRev + '#' + NS.settings.brightness + NS.settings.normalize);
-    const url = hit ? hit.url : await NS.images.canURL(c, 'l');
-    if (!hit) {
-      detailURLs.push({ id, url, rev: c.toneRev + '#' + NS.settings.brightness + NS.settings.normalize });
-      while (detailURLs.length > 6) NS.tone.release(detailURLs.shift().url);
-    }
+    const url = await detailURL(c);
     if (!img.isConnected || (zoom && zoom.id !== id)) return;
     const pre = new Image();
     pre.onload = () => { if (img.isConnected && (!zoom || zoom.id === id)) { img.dataset.hd = '1'; img.src = url; } };
@@ -8162,6 +8473,7 @@ body[data-light="warm"] {
         ${can.tone && can.tone.glare > 0.03 ? '<dt>撮影</dt><dd class="muted">強い反射あり（撮り直すときれいになります）</dd>' : ''}
       </dl>
       <div class="sheet-memo" hidden><img alt="思い出の写真"></div>
+      <button class="btn ghost wide gal-open" data-act="gallery">${icon('gallery')}鑑賞モード</button>
       ${can.panoImagePath ? '<button class="btn ghost wide spin-open" data-act="spin">360° で見る</button>' : ''}
       <div class="sheet-actions">
         <button class="btn ghost" data-act="edit">${icon('edit')}編集</button>
@@ -8322,6 +8634,7 @@ body[data-light="warm"] {
     const pick = root.querySelector('.tier-pick'), acts = root.querySelector('.sheet-actions');
     if (a === 'edit') { closeModal(); editEntry(can); }
     if (a === 'spin') openSpin(can);
+    if (a === 'gallery') openGallery(id);
     if (a === 'move') {
       if (onShelf(id)) { closeModal(); moveToBackyard(id); }
       else { pick.hidden = false; acts.hidden = true; }
@@ -8478,6 +8791,195 @@ body[data-light="warm"] {
     toast('削除しました');
   }
 
+
+  /* =====================================================================
+   * 鑑賞モード：缶を一つの作品として見る画面（情報の確認・編集はしない）
+   * スタイル：DARK GALLERY / WHITE STUDIO / COLOR STUDIO（NS.presets.GALLERY）。最後に選んだものを覚える
+   * 操作：左右スワイプ（←→キー）で棚の前後の缶、タップで操作部品の表示・非表示、✕（Esc）で詳細画面へ戻る
+   * ===================================================================== */
+  let gal = null;
+  const galColors = new Map();   // 缶ごとの代表色（COLOR STUDIO 用）
+
+  async function galURL(id) {
+    const c = byId(id);
+    if (c && NS.images.isSeed(c)) { try { return await detailURL(c); } catch (e) { /* 下へ */ } }
+    return artURL.get(id) || (await ensureArt(id)) || '';
+  }
+
+  /* 代表色：彩度のある画素の色相を数え、いちばん多い色相の平均色。無彩色の缶は落ち着いたグレー */
+  function pickColor(img) {
+    try {
+      const S = 64, cv = document.createElement('canvas'); cv.width = S; cv.height = S;
+      const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, S, S);
+      const d = x.getImageData(0, 0, S, S).data, bins = Array.from({ length: 24 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+      let gray = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
+        const sat = mx ? c / mx : 0;
+        if (sat < 0.28 || mx < 0.22 || mx > 0.98) { gray++; continue; }
+        let h = c === 0 ? 0 : mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+        h = (h * 60 + 360) % 360;
+        const k = Math.floor(h / 15) % 24, w = sat * sat;
+        bins[k].w += w; bins[k].r += d[i] * w; bins[k].g += d[i + 1] * w; bins[k].b += d[i + 2] * w;
+      }
+      // 隣り合う色相をまとめて、いちばん大きい山を選ぶ
+      let best = -1, bw = 0;
+      for (let k = 0; k < 24; k++) { const w = bins[k].w + 0.6 * (bins[(k + 23) % 24].w + bins[(k + 1) % 24].w); if (w > bw) { bw = w; best = k; } }
+      if (best < 0 || bins[best].w < 2) return null;
+      const B = bins[best];
+      return [B.r / B.w, B.g / B.w, B.b / B.w];
+    } catch (e) { return null; }
+  }
+  /* 代表色から、缶と調和する背景（壁・床）の色を作る：同じ色相で明るく、彩度は控えめに */
+  function studioColors(rgb) {
+    if (!rgb) return { wall: 'hsl(30, 12%, 74%)', wall2: 'hsl(30, 12%, 62%)', floor: 'hsl(30, 10%, 58%)', ink: '#2b241c' };
+    let [r, g, b] = rgb.map((v) => v / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
+    let h = 0;
+    if (c) h = mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+    h = Math.round((h * 60 + 360) % 360);
+    const sat = c ? c / (1 - Math.abs(2 * l - 1)) : 0;
+    // ポスターのような、はっきりした色に（彩度は高めにそろえ、明るさは缶が沈まない程度）
+    const s = Math.round(Math.max(55, Math.min(82, sat * 100)));
+    return { wall: `hsl(${h}, ${s}%, 64%)`, wall2: `hsl(${h}, ${s}%, 55%)`, floor: `hsl(${h}, ${s - 8}%, 47%)`, ink: `hsl(${h}, 45%, 14%)` };
+  }
+  function applyGalColor(id) {
+    if (!gal) return;
+    const cs = studioColors(galColors.get(id));
+    const st = gal.root.style;
+    st.setProperty('--gc-wall', cs.wall); st.setProperty('--gc-wall2', cs.wall2); st.setProperty('--gc-floor', cs.floor); st.setProperty('--gc-ink', cs.ink);
+  }
+
+  /* 缶を、縦横比を保ったまま、画面に収まる最大の大きさで置く（床の高さは画面の約 78%） */
+  function galPlace() {
+    if (!gal) return;
+    const can = byId(gal.id), asp = (can && can.cutoutAspect) || NS.canArt.ASPECT;
+    const W = gal.root.clientWidth, H = gal.root.clientHeight;
+    const floorY = H * 0.76;
+    let h = Math.min(H * 0.6, floorY - H * 0.1), w = h * asp;
+    if (w > W * 0.62) { w = W * 0.62; h = w / asp; }
+    const left = (W - w) / 2, top = floorY - h;
+    gal.root.style.setProperty('--floor-y', floorY + 'px');
+    gal.root.style.setProperty('--can-w', w + 'px');
+    gal.root.style.setProperty('--can-h', h + 'px');
+    for (const el of gal.root.querySelectorAll('.gal-img, .gal-refl')) Object.assign(el.style, { left: left + 'px', width: w + 'px', height: h + 'px' });
+    gal.root.querySelector('.gal-img').style.top = top + 'px';
+    gal.root.querySelector('.gal-refl').style.top = (floorY + 1) + 'px';
+  }
+
+  async function galShow(id, dir) {
+    if (!gal) return;
+    const can = byId(id); if (!can) return;
+    const token = gal.token = (gal.token || 0) + 1;
+    const g = gal.root, img = g.querySelector('.gal-img'), refl = g.querySelector('.gal-refl');
+    const decode = async (url) => { const pre = new Image(); pre.decoding = 'async'; pre.src = url; try { await pre.decode(); } catch (e) { /* 表示は試みる */ } return pre; };
+    // まず手元にある画像ですぐ表示し、高解像度ができたら差し替える
+    const quickURL = artURL.get(id) || (await ensureArt(id)) || '';
+    if (dir) { g.classList.add('switching'); await new Promise((r) => setTimeout(r, 180)); }   // フェードアウトを待つ
+    const quick = quickURL ? await decode(quickURL) : null;
+    if (!gal || token !== gal.token) return;
+    gal.id = id;
+    if (quick && !galColors.has(id)) galColors.set(id, pickColor(quick));
+    applyGalColor(id);
+    if (quickURL) { img.src = quickURL; refl.src = quickURL; }
+    img.alt = can.beerName;
+    g.querySelector('.gal-name').textContent = can.beerName;
+    g.querySelector('.gal-brewery').textContent = brewery(can);
+    g.querySelector('.gal-nav.prev').hidden = !neighborOf(id, -1);
+    g.querySelector('.gal-nav.next').hidden = !neighborOf(id, 1);
+    galPlace();
+    g.classList.remove('switching');
+    g.classList.add('ready');
+    const hd = await galURL(id);
+    if (hd && hd !== quickURL) {
+      await decode(hd);
+      if (gal && token === gal.token) { img.src = hd; refl.src = hd; }
+    }
+    // 前後の缶を先読み（スワイプをなめらかにする）
+    [-1, 1].forEach((d) => { const n = neighborOf(id, d); if (n && gal) galURL(n).then((u) => { const p = new Image(); p.src = u; }); });
+  }
+
+  function galSetStyle(k) {
+    if (!gal || !NS.presets.GALLERY[k]) return;
+    NS.settings.gallery = k; NS.data.saveSettings();
+    gal.root.dataset.style = k;
+    gal.root.querySelectorAll('.gal-style').forEach((b) => b.setAttribute('aria-selected', b.dataset.style === k));
+  }
+
+  function openGallery(id) {
+    if (gal) return;
+    const root = document.createElement('div');
+    root.className = 'gal';
+    root.dataset.style = NS.presets.galleryKey();
+    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '鑑賞モード');
+    root.innerHTML = `
+      <div class="gal-bg" data-bg="dark"></div><div class="gal-bg" data-bg="white"></div><div class="gal-bg" data-bg="color"></div>
+      <div class="gal-beam" aria-hidden="true"></div>
+      <div class="gal-shadow" aria-hidden="true"></div>
+      <img class="gal-refl" alt="" aria-hidden="true" draggable="false">
+      <img class="gal-img" alt="" draggable="false">
+      <div class="gal-caption"><span class="gal-name"></span><span class="gal-brewery"></span></div>
+      <div class="gal-ui">
+        <button class="gal-x" data-gal="close" aria-label="鑑賞モードを閉じる">✕</button>
+        <button class="gal-nav prev" data-gal="-1" aria-label="前の缶">‹</button>
+        <button class="gal-nav next" data-gal="1" aria-label="次の缶">›</button>
+        <div class="gal-styles" role="tablist">${Object.entries(NS.presets.GALLERY).map(([k, p]) =>
+          `<button class="gal-style" data-style="${k}" role="tab" aria-selected="${NS.presets.galleryKey() === k}" title="${p.sub}"><i></i>${p.label}</button>`).join('')}</div>
+      </div>`;
+    document.body.appendChild(root);
+    gal = { root, id, token: 0 };
+    requestAnimationFrame(() => root.classList.add('open'));
+    galShow(id);
+
+    // タップ：操作部品の表示・非表示 ／ 左右スワイプ：前後の缶 ／ 下へスワイプ：閉じる
+    let p0 = null;
+    root.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    root.addEventListener('pointerup', (e) => {
+      if (!p0) return;
+      const dx = e.clientX - p0.x, dy = e.clientY - p0.y; p0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) return galGo(dx < 0 ? 1 : -1);
+      if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) return closeGallery();
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) root.classList.toggle('ui-hidden');
+    });
+    root.addEventListener('pointercancel', () => { p0 = null; });
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-gal]');
+      if (b) { b.dataset.gal === 'close' ? closeGallery() : galGo(+b.dataset.gal); return; }
+      const st = e.target.closest('.gal-style');
+      if (st) galSetStyle(st.dataset.style);
+    });
+    gal.onResize = () => galPlace();
+    window.addEventListener('resize', gal.onResize);
+  }
+
+  function galGo(dir) {
+    if (!gal) return;
+    const nid = neighborOf(gal.id, dir);
+    if (nid) galShow(nid, dir);
+  }
+
+  function closeGallery() {
+    if (!gal) return;
+    const g = gal; gal = null;
+    window.removeEventListener('resize', g.onResize);
+    g.root.classList.remove('open');
+    setTimeout(() => g.root.remove(), 320);
+    // 鑑賞中に別の缶へ移っていたら、戻った詳細画面もその缶にする
+    if (zoom && zoom.id !== g.id && byId(g.id)) {
+      const can = byId(g.id), img = zoom.root.querySelector('.zoom-img');
+      if (zoom.lifted) zoom.lifted.classList.remove('lifted');
+      zoom.id = g.id;
+      const src = sourceImg(g.id); zoom.lifted = src && src.closest('.can, .by-can');
+      if (zoom.lifted) zoom.lifted.classList.add('lifted');
+      if (onShelf(g.id) && document.body.dataset.view === 'shelf') shelf.scrollToCan(g.id, true);
+      fillZoom(can);
+      delete img.dataset.hd; img.src = artURL.get(g.id) || '';
+      const to = zoom.to = zoomTarget(can); placeImg(img, to); placeFloor(to);
+      loadDetailArt(g.id, img);
+    }
+  }
+
   /* ---------- 表示設定 ---------- */
   function openSettings() {
     const root = $('#modal-root');
@@ -8488,6 +8990,9 @@ body[data-light="warm"] {
         <div class="sheet-grip"></div>
         <h3 class="sheet-title">表示設定</h3>
         <div class="set-list">
+          <div class="set-block"><b>シェルフデザイン</b><small>棚の素材・照明・背景をまとめて切り替えます。登録した缶と並び順はそのままです</small>
+            <div class="preset-grid">${Object.entries(NS.presets.SHELF).map(([k, p]) =>
+              `<button class="preset-card" data-shelf="${k}" aria-selected="${NS.presets.shelfKey() === k}">${p.preview}<b>${p.label}</b><small>${p.sub}</small></button>`).join('')}</div></div>
           <div class="set-row"><div><b>缶画像の正規化</b><small>缶ごとに保存した補正値で、明るさ・色温度・コントラストのばらつきを補正して表示します（ラベルの色は維持）。OFF にすると補正前の切り抜きを表示します</small></div>${sw('normalize')}</div>
           <div class="set-block"><b>1段に並べる本数</b><small>缶の大きさは、この本数が画面の幅に収まるように自動で調整されます（この画面幅での本数）</small>
             <div class="seg seg3" data-group="density">${[['few', '少なめ'], ['std', '標準'], ['many', '多め']].map(([k, l]) =>
@@ -8513,6 +9018,18 @@ body[data-light="warm"] {
     });
     root.onclick = async (e) => {
       if (e.target.closest('[data-close]')) return closeModal();
+      const pc = e.target.closest('.preset-card');
+      if (pc) {
+        const prevBri = NS.settings.brightness;
+        if (!NS.presets.switchShelf(pc.dataset.shelf)) return;
+        root.querySelectorAll('.preset-card').forEach((b) => b.setAttribute('aria-selected', b === pc));
+        // プリセットに合わせて変わった調整値を、画面の操作部品にも反映する
+        root.querySelectorAll('.seg[data-group]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', NS.settings[g.dataset.group] === b.dataset.v)));
+        bri.value = NS.settings.brightness; root.querySelector('.bri-val').textContent = Math.round(NS.settings.brightness * 100) + '%';
+        applyShelf();
+        if (NS.settings.brightness !== prevBri) refreshAllArt((c) => c.tone);
+        return;
+      }
       const sg = e.target.closest('.seg [data-v]');
       if (sg) {
         const group = sg.parentElement.dataset.group;
@@ -8597,6 +9114,7 @@ body[data-light="warm"] {
       box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
       shelf: '<path d="M3 4v16M21 4v16M3 10h18M3 16h18"/>',
       trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+      gallery: '<path d="M3 20h18"/><path d="M8 20V9a4 4 0 0 1 8 0v11"/><path d="M12 3v2"/>',
     }[name];
     return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   }
@@ -8606,6 +9124,17 @@ body[data-light="warm"] {
     const v = ['bright', 'standard', 'dark', 'warm'].includes(NS.settings.light) ? NS.settings.light : 'standard';
     document.body.dataset.light = v;
     document.body.classList.remove('light-off');
+  }
+
+  /* 棚のデザインプリセット：見た目（CSS）・照明の並び・缶の間隔をまとめて切り替える。缶と並び順はそのまま */
+  function applyShelf() {
+    document.body.dataset.shelf = NS.presets.shelfKey();
+    applyLight();
+    if (!shelf) return;
+    shelf.perTier = 0;            // 間隔が変わるプリセットがあるので、必ず組み直す
+    reflowShelf();
+    shelf.refreshLook();
+    NS.data.save(state);
   }
 
   function installTextures() {
@@ -8620,6 +9149,7 @@ body[data-light="warm"] {
 
   function init() {
     installTextures();
+    document.body.dataset.shelf = NS.presets.shelfKey();
     state = NS.data.load();
     NS.data.reflow(state, NS.data.perTier(shelfWidth()));
     shelf = new NS.Shelf($('#shelf'), state, {
@@ -8651,6 +9181,11 @@ body[data-light="warm"] {
     $('#btn-settings').addEventListener('click', openSettings);
     applyLight();
     document.addEventListener('keydown', (e) => {
+      if (gal) {   // 鑑賞モード中は、鑑賞モードだけを操作する
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') galGo(e.key === 'ArrowLeft' ? -1 : 1);
+        return;
+      }
       if (e.key === 'Escape') closeModal();
       if (zoom && !document.querySelector('.confirm') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) zoomGo(e.key === 'ArrowLeft' ? -1 : 1);
     });
