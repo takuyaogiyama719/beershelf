@@ -1,0 +1,14 @@
+assets
+seeds
+data
+presets
+canArt
+cutout
+tone
+images
+spin360
+fastspin
+capture
+shelf
+register
+app
