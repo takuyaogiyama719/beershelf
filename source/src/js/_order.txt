@@ -9,6 +9,8 @@ images
 spin360
 fastspin
 capture
+celebrate
+space
 shelf
 register
 app

@@ -63,6 +63,18 @@
     return state;
   }
 
+  /* コレクション番号（No.）：登録した順に付け、並べ替えても変わらない。
+   * まだ番号のない缶は、登録日時の順（同時刻の初期データは初期データの並び順）に、今ある最大の番号の続きから付ける */
+  function ensureNos(state) {
+    const seedIdx = new Map((NS.SEEDS || []).map((r, i) => ['u' + r.key, i]));
+    let max = state.cans.reduce((m, c) => Math.max(m, c.no || 0), 0);
+    const todo = state.cans.filter((c) => !c.no).sort((a, b) =>
+      (a.createdAt || '').localeCompare(b.createdAt || '') || (seedIdx.get(a.id) ?? 1e9) - (seedIdx.get(b.id) ?? 1e9));
+    for (const c of todo) c.no = ++max;
+    return state;
+  }
+  const nextNo = (state) => state.cans.reduce((m, c) => Math.max(m, c.no || 0), 0) + 1;
+
   function load() {
     try {
       if (DROP_KEYS.some((k) => localStorage.getItem(k) != null)) {
@@ -73,10 +85,10 @@
         const raw = localStorage.getItem(key);
         if (!raw) continue;
         const s = JSON.parse(raw);
-        if (s && Array.isArray(s.cans) && Array.isArray(s.tiers)) return refreshSeedImages(s);
+        if (s && Array.isArray(s.cans) && Array.isArray(s.tiers)) return ensureNos(refreshSeedImages(s));
       }
     } catch (e) { /* storage unavailable */ }
-    return makeInitial();
+    return ensureNos(makeInitial());
   }
 
   function save(state) {
@@ -85,7 +97,7 @@
 
   function reset() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-    return makeInitial();
+    return ensureNos(makeInitial());
   }
 
   /* placements 形式（DB 保存用）に変換 */
@@ -134,7 +146,8 @@
   NS.settings = { normalize: true, lighting: true, brightness: BRIGHTNESS_DEFAULT, density: 'std', light: 'standard', v: 2,
     shelf: 'wood',          // 棚のデザインプリセット（既存ユーザーは今までの木の棚のまま）
     presetVals: {},         // プリセットごとに覚えておく調整値 { wood: { light, density, brightness }, ... }
-    gallery: 'dark' };      // 鑑賞モードで最後に選んだスタイル
+    gallery: 'dark',        // 鑑賞モードで最後に選んだスタイル
+    space: 'space' };       // デジタルギャラリーで最後に選んだ展示テーマ
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
     // v2：缶の明るさの初期値を引き上げた（1.15 → 1.3）。以前の保存値は新しい初期値に置き換える
@@ -143,6 +156,6 @@
   } catch (e) { /* ignore */ }
   function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(NS.settings)); } catch (e) { /* ignore */ } }
 
-  NS.data = { IMAGE_FIELDS, saveSettings, perTier, reflow, load, save, reset, toPlacements, rng, localToday };
+  NS.data = { IMAGE_FIELDS, saveSettings, nextNo, perTier, reflow, load, save, reset, toPlacements, rng, localToday };
 })(window.CanShelf = window.CanShelf || {});
 

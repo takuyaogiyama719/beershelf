@@ -763,6 +763,16 @@
     }
   }
 
+  /* ---------- デジタルギャラリー（缶が浮かぶ空間。シェルフとは独立） ---------- */
+  function openSpace() {
+    const items = state.cans.slice().sort((a, b) => (a.no || 0) - (b.no || 0)).map((c) => ({
+      id: c.id, no: c.no, name: c.beerName, brewery: brewery(c), aspect: c.cutoutAspect || NS.canArt.ASPECT,
+      url: artURL.get(c.id) || '', load: () => ensureArt(c.id),
+      hd: () => (NS.images.isSeed(c) ? detailURL(c) : Promise.resolve(artURL.get(c.id))),
+    }));
+    NS.space.open(items);
+  }
+
   /* ---------- 表示設定 ---------- */
   function openSettings() {
     const root = $('#modal-root');
@@ -866,14 +876,21 @@
   /* ---------- 登録・編集 ---------- */
   function register() {
     NS.register.startRegister(async (entry) => {
+      entry.no = NS.data.nextNo(state);   // 登録順のコレクション番号（並べ替えても変わらない）
       state.cans.unshift(entry);
-      state.backyard.unshift(entry.id);
+      // 新しい缶は棚の最後（いちばん下の段の右端）に加わる
+      if (!state.tiers.length) state.tiers.push([]);
+      state.tiers[state.tiers.length - 1].push(entry.id);
       persist();
-      await ensureArt(entry.id);
-      setView('backyard');
-      renderBackyard(entry.id);
-      $('.by-scroll').scrollTop = 0;
-      toast(NS.images.persistent ? 'バックヤードに追加しました' : 'バックヤードに追加しました（この環境では画像は再読み込みで消えます）');
+      const url = await ensureArt(entry.id);
+      setView('shelf');
+      shelf.state = state; shelf.render();
+      try {
+        await NS.celebrate.play({ url, aspect: entry.cutoutAspect || NS.canArt.ASPECT, no: entry.no, name: entry.beerName, brewery: brewery(entry) });
+      } catch (e) { /* 演出に失敗しても登録は済んでいる */ }
+      queueHD([entry.id]);
+      requestAnimationFrame(() => { shelf.scrollToCan(entry.id); setTimeout(() => shelf.flash(entry.id), 350); });
+      if (!NS.images.persistent) toast('この環境では画像は再読み込みで消えます');
     });
   }
 
@@ -962,6 +979,7 @@
       if (b) openDetail(b.dataset.id);
     });
     $('#btn-settings').addEventListener('click', openSettings);
+    $('#btn-space').addEventListener('click', openSpace);
     applyLight();
     document.addEventListener('keydown', (e) => {
       if (gal) {   // 鑑賞モード中は、鑑賞モードだけを操作する

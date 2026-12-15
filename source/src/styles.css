@@ -783,3 +783,163 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
 @media (max-width: 440px) { .gal-styles { gap: 2px; } .gal-style { padding: 8px 9px; font-size: 9px; letter-spacing: .04em; gap: 5px; } .gal-style i { width: 8px; height: 8px; } }
 @media (hover: hover) { .gal-nav:hover { opacity: 1; } }
 .gal-open { margin-top: 12px; }
+
+/* =====================================================================
+ * 登録時の演出（.cel）：暗転 → スポットライト → 缶 → 光の粒 → No. と名前（タップでスキップ）
+ * ===================================================================== */
+.cel {
+  position: fixed; inset: 0; z-index: 300; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none;
+  background: #000; opacity: 0; transition: opacity .6s ease;
+  --can-h: min(44vh, calc(58vw / var(--asp, .53)), 460px); --can-w: calc(var(--can-h) * var(--asp, .53));
+  --serif: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif;
+}
+.cel.on { opacity: 1; }
+.cel.out { opacity: 0; transition: opacity .55s ease; }
+/* スポットライト：上から円錐状に落ちる光と、床の光だまり */
+.cel-spot {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease .45s; pointer-events: none;
+  background:
+    radial-gradient(ellipse calc(var(--can-w) * 1.9) calc(var(--can-w) * .36) at 50% calc(40% + var(--can-h) / 2), rgba(255, 238, 210, .22), rgba(255, 238, 210, 0) 100%),
+    radial-gradient(ellipse 60% 55% at 50% 36%, rgba(80, 70, 58, .5), rgba(0, 0, 0, 0) 72%);
+}
+.cel-spot::before {
+  content: ""; position: absolute; left: 50%; top: -6vh; width: calc(var(--can-w) * 2.6); height: calc(40% + var(--can-h) / 2 + 6vh);
+  transform: translateX(-50%); filter: blur(26px);
+  background: linear-gradient(to bottom, rgba(255, 240, 216, .16), rgba(255, 240, 216, .04) 85%, rgba(255, 240, 216, 0));
+  clip-path: polygon(44% 0, 56% 0, 98% 100%, 2% 100%);
+}
+.cel.on .cel-spot { opacity: 1; }
+.cel-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cel-stage { position: absolute; left: 50%; top: 40%; width: var(--can-w); height: var(--can-h); transform: translate(-50%, -50%); perspective: 900px; }
+.cel-float { position: absolute; inset: 0; opacity: 0; transform: translateY(36px) scale(.94); filter: blur(10px) brightness(.4); transition: opacity 1.1s ease .85s, transform 1.4s cubic-bezier(.16, .8, .2, 1) .85s, filter 1.2s ease .85s; }
+.cel.on .cel-float { opacity: 1; transform: none; filter: none; }
+/* 缶がゆっくり揺れる（左右にわずかに向きを変え、上下に漂う） */
+.cel-can { position: absolute; inset: 0; transform-style: preserve-3d; animation: cel-sway 3.6s ease-in-out 1.6s infinite; }
+@keyframes cel-sway {
+  0%, 100% { transform: rotateY(0deg) translateY(0); }
+  25% { transform: rotateY(-9deg) translateY(-5px); }
+  75% { transform: rotateY(9deg) translateY(-2px); }
+}
+.cel-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: drop-shadow(0 0 18px rgba(255, 226, 180, .12)); }
+/* 光の筋：缶の形に切り抜いた層を、一度だけ横切らせる */
+.cel-sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 246, 228, .5) 48%, rgba(255, 255, 255, 0) 60%) no-repeat;
+  background-size: 260% 100%; background-position: 130% 0; opacity: 0;
+}
+.cel.on .cel-sheen { animation: cel-sheen 1.5s ease 1.9s 1 both; }
+@keyframes cel-sheen { 0% { background-position: 130% 0; opacity: 1; } 100% { background-position: -30% 0; opacity: 1; } }
+.cel-floor {
+  position: absolute; left: 50%; top: 100%; width: calc(var(--can-w) * 1.4); height: calc(var(--can-w) * .2); transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse 45% 40% at 50% 50%, rgba(0, 0, 0, .9), rgba(0, 0, 0, 0) 100%); opacity: 0; transition: opacity 1s ease 1.3s;
+}
+.cel.on .cel-floor { opacity: 1; }
+.cel-refl {
+  position: absolute; left: 0; top: 100%; width: 100%; height: 100%; object-fit: fill; transform: scaleY(-1); transform-origin: 50% 0;
+  opacity: 0; transition: opacity 1.2s ease 1.4s;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0) 28%); mask-image: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0) 28%);
+}
+.cel.on .cel-refl { opacity: .14; }
+/* 文字：No. は大きな細いセリフ体。字間が少しずつ締まりながら現れる */
+.cel-text { position: absolute; left: 6%; right: 6%; top: calc(40% + var(--can-h) / 2 + min(6vh, 48px)); text-align: center; color: #f4ead9; pointer-events: none; }
+.cel-text p { margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1), letter-spacing 1.6s cubic-bezier(.2, .8, .2, 1); }
+.cel-kicker { font-size: 10.5px; letter-spacing: .6em; color: #c9a66b; transition-delay: 1.6s !important; }
+.cel-no { font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 13vw, 76px); line-height: 1.05; letter-spacing: .32em; margin-top: 6px !important; transition-delay: 1.9s !important; }
+.cel-no small { font-size: .38em; letter-spacing: .12em; margin-right: .3em; vertical-align: .55em; color: #c9a66b; }
+.cel-brewery { margin-top: 10px !important; font-size: 10.5px; letter-spacing: .34em; color: rgba(244, 234, 217, .6); text-transform: uppercase; transition-delay: 2.4s !important; }
+.cel-name { margin-top: 4px !important; font-size: 15px; letter-spacing: .16em; font-weight: 600; transition-delay: 2.55s !important; }
+.cel-welcome { margin-top: 18px !important; font-family: var(--serif); font-style: italic; font-size: 12px; letter-spacing: .3em; color: rgba(244, 234, 217, .55); transition-delay: 3.0s !important; }
+.cel.on .cel-text p { opacity: 1; transform: none; }
+.cel.on .cel-no { letter-spacing: .06em; }
+.cel-skip { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-b) + 18px); margin: 0; text-align: center; font-size: 10px; letter-spacing: .2em; color: rgba(255, 255, 255, .28); opacity: 0; transition: opacity .6s ease 1.2s; }
+.cel.on .cel-skip { opacity: 1; }
+.cel.reduced .cel-can { animation: none; }
+.cel.reduced * { transition-delay: 0s !important; transition-duration: .3s !important; }
+
+/* =====================================================================
+ * デジタルギャラリー（.spc）：缶が浮かぶ空間。テーマ：SPACE / WHITE VOID / DARK MATTER
+ * ===================================================================== */
+.spc {
+  position: fixed; inset: 0; z-index: 250; overflow: hidden; background: #000; touch-action: none;
+  user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .45s ease;
+  --ui: rgba(255, 255, 255, .88); --ui-bg: rgba(255, 255, 255, .08); --ui-line: rgba(255, 255, 255, .16); --cap: #f2ede6; --cap-2: rgba(242, 237, 230, .55);
+}
+.spc.open { opacity: 1; }
+.spc-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.spc[data-theme="space"] .spc-bg[data-bg="space"], .spc[data-theme="white"] .spc-bg[data-bg="white"], .spc[data-theme="dark"] .spc-bg[data-bg="dark"] { opacity: 1; }
+.spc-bg[data-bg="space"] {
+  background:
+    radial-gradient(ellipse 55% 40% at 22% 30%, rgba(96, 70, 170, .22), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 50% 45% at 80% 72%, rgba(30, 110, 150, .18), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 90% 80% at 50% 45%, #0c1230 0, #060818 55%, #020309 100%);
+}
+.spc-bg[data-bg="white"] {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, #ffffff 0, #f6f5f2 45%, #e8e6e1 100%);
+}
+.spc-bg[data-bg="dark"] {
+  background:
+    radial-gradient(ellipse 45% 35% at 30% 65%, rgba(120, 70, 160, .12), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 40% 35% at 75% 30%, rgba(40, 120, 130, .1), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, #0e0d10 0, #060607 60%, #000 100%);
+  animation: spc-fog 18s ease-in-out infinite alternate;
+}
+@keyframes spc-fog { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 4vw -3vh, -5vw 4vh, 0 0; } }
+.spc-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.spc-world { position: absolute; inset: 0; }
+.spc-can {
+  position: absolute; left: 0; top: 0; padding: 0; will-change: transform; cursor: pointer;
+  transition: opacity .6s ease, filter .6s ease;
+}
+.spc-can img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+/* 奥の缶ほど暗く、少しかすむ（空気遠近） */
+.spc-can.mid { filter: brightness(.82) saturate(.92); }
+.spc-can.far { filter: brightness(.6) saturate(.8) blur(.6px); }
+.spc[data-theme="space"] .spc-can img { filter: drop-shadow(0 0 14px rgba(120, 150, 255, .16)); }
+.spc[data-theme="white"] .spc-can img { filter: drop-shadow(0 22px 16px rgba(40, 34, 26, .16)) drop-shadow(0 2px 3px rgba(40, 34, 26, .12)); }
+.spc[data-theme="white"] .spc-can.mid { filter: brightness(.97) saturate(.9) opacity(.92); }
+.spc[data-theme="white"] .spc-can.far { filter: brightness(1.04) saturate(.75) opacity(.78) blur(.6px); }
+.spc[data-theme="dark"] .spc-can img { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .45)) drop-shadow(0 0 18px rgba(170, 140, 255, .14)); }
+/* 鑑賞中：選んだ缶以外は背景に沈む */
+.spc.focusing .spc-can:not(.focus) { opacity: .14; filter: brightness(.6) blur(2px); }
+.spc[data-theme="white"].focusing .spc-can:not(.focus) { opacity: .18; filter: blur(2px); }
+.spc-can.focus { z-index: 50 !important; filter: none; }
+.spc-veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .7s ease; z-index: 40;
+  background: radial-gradient(ellipse 40% 45% at 50% 47%, rgba(255, 244, 226, .1), rgba(0, 0, 0, 0) 70%); }
+.spc.focusing .spc-veil { opacity: 1; }
+.spc-caption {
+  position: absolute; left: 6%; right: 6%; bottom: calc(var(--safe-b) + 84px); text-align: center; pointer-events: none;
+  display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .6s ease .25s, transform .7s ease .25s; z-index: 55;
+}
+.spc.focusing .spc-caption { opacity: 1; transform: none; }
+.spc-no { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: 13px; letter-spacing: .3em; color: #c9a66b; }
+.spc-name { font-size: 15px; letter-spacing: .14em; font-weight: 600; color: var(--cap); }
+.spc-brewery { font-size: 10.5px; letter-spacing: .24em; color: var(--cap-2); text-transform: uppercase; }
+.spc[data-theme="white"] { --ui: #2f2b26; --ui-bg: rgba(255, 255, 255, .6); --ui-line: rgba(0, 0, 0, .1); --cap: #2f2b26; --cap-2: #8a8378; }
+.spc-ui { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+.spc-ui button { pointer-events: auto; color: var(--ui); }
+.spc-x, .spc-back {
+  position: absolute; top: calc(var(--safe-t) + 12px); height: 40px; border-radius: 999px;
+  background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: color .6s ease, background .6s ease;
+}
+.spc-x { right: 14px; width: 40px; font-size: 16px; }
+.spc-back { left: 14px; padding: 0 16px; font-size: 13px; letter-spacing: .06em; }
+.spc-back[hidden] { display: none; }
+.spc-hint { position: absolute; left: 0; right: 0; top: calc(var(--safe-t) + 66px); margin: 0; text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--cap-2); transition: opacity 1s ease; pointer-events: none; }
+.spc.hint-off .spc-hint, .spc.focusing .spc-hint { opacity: 0; }
+.spc-themes {
+  position: absolute; left: 50%; bottom: calc(var(--safe-b) + 18px); transform: translateX(-50%);
+  display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; transition: opacity .4s ease;
+}
+.spc.focusing .spc-themes { opacity: 0; pointer-events: none; }
+.spc.focusing .spc-themes button { pointer-events: none; }
+.spc-theme { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 10.5px; letter-spacing: .1em; font-weight: 600; opacity: .6; }
+.spc-theme i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .5); }
+.spc-theme[data-theme="space"] i { background: radial-gradient(circle at 35% 35%, #8fa7ff, #0c1230 70%); }
+.spc-theme[data-theme="white"] i { background: #f6f5f2; }
+.spc-theme[data-theme="dark"] i { background: #050506; box-shadow: inset 0 0 0 1px rgba(200, 180, 255, .6); }
+.spc-theme[aria-selected="true"] { opacity: 1; background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line); }
+@media (max-width: 440px) { .spc-theme { padding: 8px 9px; font-size: 9px; letter-spacing: .04em; gap: 5px; } .spc-theme i { width: 8px; height: 8px; } }
