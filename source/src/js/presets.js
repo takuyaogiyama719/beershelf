@@ -33,25 +33,24 @@
         ${cansRow(12, 18, 14, 17, 11, 6, 'rgba(0,0,0,.12)')}${cansRow(44, 18, 14, 17, 11, 6, 'rgba(0,0,0,.12)')}`),
     },
     industrial: {
-      label: 'INDUSTRIAL', sub: 'コンクリートと金属のブルワリー',
+      label: 'INDUSTRIAL', sub: 'コンクリートの壁と、木の棚板',
       defaults: { light: 'standard' },
-      spot: { mode: 'even', inner: '226,236,255', outer: '190,205,230', a: 0.3 },
+      spot: { mode: 'even', inner: '255,236,210', outer: '255,220,180', a: 0.28 },
       preview: svg(`<rect width="120" height="80" fill="#6b6b69"/>
         <rect width="120" height="80" fill="#000" opacity=".12"/>
-        <rect y="30" width="120" height="3.5" fill="#2a2c2f"/><rect y="30" width="120" height=".8" fill="#8a9096"/>
-        <rect y="62" width="120" height="3.5" fill="#2a2c2f"/><rect y="62" width="120" height=".8" fill="#8a9096"/>
-        <rect x="3" width="3.5" height="80" fill="#1d1f22"/><rect x="113.5" width="3.5" height="80" fill="#1d1f22"/>
+        <rect y="30" width="120" height="3.5" fill="#b98a5c"/><rect y="30" width="120" height=".8" fill="#e0b98c"/>
+        <rect y="62" width="120" height="3.5" fill="#b98a5c"/><rect y="62" width="120" height=".8" fill="#e0b98c"/>
+        
         ${cansRow(12, 18, 12, 17, 11, 6)}${cansRow(44, 18, 12, 17, 11, 6)}`),
     },
     cube: {
-      label: 'ART CUBE', sub: '美術館のニッチに、一本ずつ飾る',
-      defaults: { light: 'standard' },   // 1段の本数は変えない（段の組み方＝並びを崩さないため）
+      label: 'ART CUBE', sub: '白い壁のニッチと、オークの棚板',
+      defaults: { light: 'bright' },   // 1段の本数は変えない（段の組み方＝並びを崩さないため）
       // 照明：缶ひとつにつき 1 灯（棚の区画の真上）
-      spot: { mode: 'slot', inner: '255,236,205', outer: '255,214,160', a: 0.35 },
-      preview: svg(`<rect width="120" height="80" fill="#1b201c"/>
-        ${[0, 1, 2, 3].map((i) => [6, 44].map((y) => `<rect x="${8 + i * 27}" y="${y}" width="22" height="30" rx="5" fill="#b89a80"/>
-          <ellipse cx="${19 + i * 27}" cy="${y + 4}" rx="10" ry="16" fill="#ffd9a6" opacity=".45"/>
-          <rect x="${14.5 + i * 27}" y="${y + 12}" width="9" height="16" rx="1.4" fill="${CANS[(i + y) % CANS.length]}"/>`).join('')).join('')}`),
+      spot: { mode: 'even', inner: '255,250,240', outer: '255,244,228', a: 0.2 },
+      preview: svg(`<rect width="120" height="80" fill="#efeeeb"/><rect x="16" y="2" width="88" height="78" fill="#dcdad6"/>
+        <rect x="16" y="30" width="88" height="5" fill="#c99a68"/><rect x="16" y="66" width="88" height="5" fill="#c99a68"/>
+        ${cansRow(13, 20, 11, 17, 11, 5)}${cansRow(49, 20, 11, 17, 11, 5)}`),
     },
   };
 
@@ -72,8 +71,8 @@
     const s = NS.settings, cur = shelfKey();
     if (next === cur) return false;
     s.presetVals = s.presetVals || {};
-    s.presetVals[cur] = { ...Object.fromEntries(ADJ.map((k) => [k, s[k]])), v: 2 };
-    const saved = s.presetVals[next] && (next !== 'cube' || s.presetVals[next].v === 2) ? s.presetVals[next] : null;
+    s.presetVals[cur] = { ...Object.fromEntries(ADJ.map((k) => [k, s[k]])), v: 3 };
+    const saved = s.presetVals[next] && (next !== 'cube' || s.presetVals[next].v === 3) ? s.presetVals[next] : null;
     const base = { light: 'standard', density: 'std', brightness: 1.3, ...SHELF[next].defaults };
     ADJ.forEach((k) => { s[k] = saved && saved[k] != null ? saved[k] : base[k]; });
     s.shelf = next;

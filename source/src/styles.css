@@ -629,47 +629,50 @@ body[data-shelf="white"] .can-back { opacity: .22; }
 body[data-shelf="white"] .can-shadow { opacity: .5; }
 body[data-shelf="white"] .tier-count { color: #e8e8e8; }
 
-/* ---------- INDUSTRIAL：打ち放しのコンクリートの壁と、鉄の棚板（実写） ---------- */
-body[data-shelf="industrial"] { --p-shade: .95; --p-cglow: .7; --p-cglow-rgb: 225, 235, 255; }
-body[data-shelf="industrial"] .shelf-viewport { background: #4a4d50; }
+/* ---------- INDUSTRIAL：コンクリートの壁と、木の棚板（実写） ---------- */
+body[data-shelf="industrial"] { --p-shade: .9; --p-cglow: .7; --p-cglow-rgb: 255, 240, 220; }
+body[data-shelf="industrial"] .shelf-viewport { background: #6d6b66; }
 body[data-shelf="industrial"] .wall {
   background:
-    var(--pp-industrial-band) var(--tx, 0px) 0 / calc(var(--pitch) * 627 / 92) calc(var(--pitch) * 30 / 92) repeat-x,
-    var(--pp-industrial-mid) calc(var(--tx, 0px) * 1.7) 0 / calc(var(--pitch) * 908 / 92) 100% repeat-x;
+    linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, .12) 45%, rgba(0, 0, 0, 0)) 0 0 / 100% calc(var(--pitch) * .42) no-repeat,
+    var(--pp-industrial-mid) calc(var(--tx, 0px) * 1.7) 0 / calc(var(--pitch) * 10) 100% repeat-x;
   filter: brightness(calc(.55 + var(--wall-b, 1) * .45));
 }
 body[data-shelf="industrial"] .board-front {
-  background: var(--pp-industrial-board) var(--tx, 0px) 0 / calc(var(--pitch) * 627 / 92) 100% repeat-x;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, .55);
+  background: var(--pp-industrial-board) var(--tx, 0px) 0 / calc(var(--pitch) * 507 / 92) 100% repeat-x;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, .45);
 }
-body[data-shelf="industrial"] .top-frame { background: var(--pp-industrial-top) 0 100% / calc(var(--pitch) * 908 / 92) auto repeat-x; filter: brightness(calc(.55 + var(--wall-b, 1) * .45)); }
-body[data-shelf="industrial"] .plinth { background: var(--pp-industrial-foot) 0 0 / calc(var(--pitch) * 908 / 92) auto repeat-x; filter: brightness(calc(.55 + var(--wall-b, 1) * .45)); }
+body[data-shelf="industrial"] .top-frame { background: var(--pp-industrial-mid) 0 0 / calc(var(--pitch) * 10) 100% repeat-x; filter: brightness(calc(.5 + var(--wall-b, 1) * .4)); }
+body[data-shelf="industrial"] .plinth { background: var(--pp-industrial-mid) 0 0 / calc(var(--pitch) * 10) 100% repeat-x; filter: brightness(calc(.45 + var(--wall-b, 1) * .35)); }
 body[data-shelf="industrial"] .pillar { display: none; }
-body[data-shelf="industrial"] .glow { filter: hue-rotate(185deg) saturate(.3) brightness(1.1); opacity: calc(.4 * var(--glow-o, 1)); }
-body[data-shelf="industrial"] .film { opacity: calc(.12 * var(--film-o, 1)); }
+body[data-shelf="industrial"] .glow { opacity: calc(.45 * var(--glow-o, 1)); }
+body[data-shelf="industrial"] .film { opacity: calc(.08 * var(--film-o, 1)); }
 
-/* ---------- ART CUBE：美術館の照明付きニッチ（実写）。缶ごとに一つの区画 ---------- */
-body[data-shelf="cube"] { --p-shade: .45; --p-cglow: 1.1; --p-cglow-rgb: 255, 226, 180; --frame: #1b201c; }
-body[data-shelf="cube"] .shelf-viewport { background: var(--frame); }
+/* ---------- ART CUBE：白い壁のニッチと、オークの厚い棚板（実写） ---------- */
+body[data-shelf="cube"] { --p-shade: .45; --p-cglow: .4; --p-cglow-rgb: 255, 246, 232; }
+body[data-shelf="cube"] .shelf-viewport { background: #e9e8e5; }
 body[data-shelf="cube"] .wall {
-  /* 区画の配置は缶と同じ間隔（--pitch）。1 区画＝写真のニッチ 1 つ */
-  left: calc(var(--pad-l) - var(--gap) / 2); right: auto; width: calc(var(--pitch) * var(--n));
-  background: var(--pp-cube-niche) 0 0 / var(--pitch) 100% repeat-x;
-  filter: brightness(calc(.55 + var(--wall-b, 1) * .45));
+  background:
+    var(--pp-cube-band) var(--tx, 0px) 0 / calc(var(--pitch) * 328 / 92) calc(var(--pitch) * 52 / 92) repeat-x,
+    var(--pp-cube-mid) var(--tx, 0px) 0 / calc(var(--pitch) * 328 / 92) 100% repeat-x;
+  filter: brightness(calc(.6 + var(--wall-b, 1) * .4));
+  /* ニッチの左右の壁の陰 */
+  box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, .18), inset -14px 0 18px -10px rgba(0, 0, 0, .18);
 }
 body[data-shelf="cube"] .board-front {
-  background: var(--pp-cube-frame) 0 0 / var(--pitch) 100% repeat-x, var(--frame);
-  box-shadow: none; filter: brightness(calc(.55 + var(--wall-b, 1) * .45));
+  background: var(--pp-cube-board) var(--tx, 0px) 0 / calc(var(--pitch) * 328 / 92) 100% repeat-x;
+  height: calc(var(--board-front) * 1.25); box-shadow: 0 4px 8px rgba(0, 0, 0, .16);
 }
-body[data-shelf="cube"] .top-frame { background: var(--pp-cube-frame) 0 100% / var(--pitch) auto repeat-x, var(--frame); box-shadow: none; filter: none; }
-body[data-shelf="cube"] .plinth { background: var(--pp-cube-frame) 0 0 / var(--pitch) auto repeat-x, var(--frame); }
+body[data-shelf="cube"] .top-frame { background: linear-gradient(#f1f0ed, #dedcd8); box-shadow: inset 0 -6px 10px -6px rgba(0, 0, 0, .25); filter: none; }
+body[data-shelf="cube"] .plinth { background: linear-gradient(#e4e2de, #cfccc7); }
 body[data-shelf="cube"] .pillar { display: none; }
 body[data-shelf="cube"] .glow { display: none; }
-body[data-shelf="cube"] .spots { opacity: calc(.4 * var(--spot-o, 1)); }
-body[data-shelf="cube"] .film { opacity: calc(.08 * var(--film-o, 1)); }
-body[data-shelf="cube"] .can-back { opacity: .3; }
-body[data-shelf="cube"] .edge-shade { opacity: .3; }
-body[data-shelf="cube"][data-light="dark"] { --tint-o: .55; }
+body[data-shelf="cube"] .spots { opacity: calc(.2 * var(--spot-o, 1)); }
+body[data-shelf="cube"] .film { opacity: calc(.04 * var(--film-o, 1)); }
+body[data-shelf="cube"] .edge-shade { opacity: .12; }
+body[data-shelf="cube"] .can-back { opacity: .2; }
+body[data-shelf="cube"] .can-shadow { opacity: .55; }
+body[data-shelf="cube"] .tier-count { color: #6a645c; }
 
 /* ---------- 設定：シェルフデザインの選択 ---------- */
 .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
