@@ -853,12 +853,12 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
 /* 文字：No. は大きな細いセリフ体。字間が少しずつ締まりながら現れる */
 .cel-text { position: absolute; left: 6%; right: 6%; top: calc(40% + var(--can-h) / 2 + min(6vh, 48px)); text-align: center; color: #f4ead9; pointer-events: none; }
 .cel-text p { margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1), letter-spacing 1.6s cubic-bezier(.2, .8, .2, 1); }
-.cel-kicker { font-size: 10.5px; letter-spacing: .6em; color: #c9a66b; transition-delay: 1.6s !important; }
-.cel-no { font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 13vw, 76px); line-height: 1.05; letter-spacing: .32em; margin-top: 6px !important; transition-delay: 1.9s !important; }
-.cel-no small { font-size: .38em; letter-spacing: .12em; margin-right: .3em; vertical-align: .55em; color: #c9a66b; }
-.cel-brewery { margin-top: 10px !important; font-size: 10.5px; letter-spacing: .34em; color: rgba(244, 234, 217, .6); text-transform: uppercase; transition-delay: 2.4s !important; }
+.cel-kicker { font-size: 12px; font-weight: 700; letter-spacing: .55em; color: #e0bd7f; transition-delay: 1.6s !important; }
+.cel-no { font-family: var(--serif); font-weight: 600; font-size: clamp(46px, 13vw, 76px); line-height: 1.05; letter-spacing: .32em; margin-top: 6px !important; transition-delay: 1.9s !important; }
+.cel-no small { font-size: .4em; font-weight: 700; letter-spacing: .12em; margin-right: .3em; vertical-align: .55em; color: #e0bd7f; }
+.cel-brewery { margin-top: 10px !important; font-size: 11px; font-weight: 600; letter-spacing: .32em; color: rgba(244, 234, 217, .72); text-transform: uppercase; transition-delay: 2.4s !important; }
 .cel-name { margin-top: 4px !important; font-size: 15px; letter-spacing: .16em; font-weight: 600; transition-delay: 2.55s !important; }
-.cel-welcome { margin-top: 18px !important; font-family: var(--serif); font-style: italic; font-size: 12px; letter-spacing: .3em; color: rgba(244, 234, 217, .55); transition-delay: 3.0s !important; }
+.cel-welcome { margin-top: 18px !important; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 12.5px; letter-spacing: .28em; color: rgba(244, 234, 217, .7); transition-delay: 3.0s !important; }
 .cel.on .cel-text p { opacity: 1; transform: none; }
 .cel.on .cel-no { letter-spacing: .06em; }
 .cel-skip { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-b) + 18px); margin: 0; text-align: center; font-size: 10px; letter-spacing: .2em; color: rgba(255, 255, 255, .28); opacity: 0; transition: opacity .6s ease 1.2s; }
@@ -885,7 +885,7 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
 }
 .spc-bg[data-bg="white"] {
   background:
-    radial-gradient(ellipse 70% 60% at 50% 42%, #ffffff 0, #f6f5f2 45%, #e8e6e1 100%);
+    radial-gradient(ellipse 70% 60% at 50% 42%, #f4f3f0 0, #ebe9e5 50%, #dcd9d3 100%);
 }
 .spc-bg[data-bg="dark"] {
   background:
@@ -922,18 +922,21 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
   display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .6s ease .25s, transform .7s ease .25s; z-index: 55;
 }
 .spc.focusing .spc-caption { opacity: 1; transform: none; }
-.spc-no { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: 13px; letter-spacing: .3em; color: #c9a66b; }
+.spc-no { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: 14px; font-weight: 700; letter-spacing: .28em; color: #e0bd7f; }
 .spc-name { font-size: 15px; letter-spacing: .14em; font-weight: 600; color: var(--cap); }
 .spc-brewery { font-size: 10.5px; letter-spacing: .24em; color: var(--cap-2); text-transform: uppercase; }
 .spc[data-theme="white"] { --ui: #2f2b26; --ui-bg: rgba(255, 255, 255, .6); --ui-line: rgba(0, 0, 0, .1); --cap: #2f2b26; --cap-2: #8a8378; }
 .spc-ui { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
 .spc-ui button { pointer-events: auto; color: var(--ui); }
-.spc-x, .spc-back {
+.spc-x, .spc-back, .spc-shuffle {
   position: absolute; top: calc(var(--safe-t) + 12px); height: 40px; border-radius: 999px;
   background: var(--ui-bg); box-shadow: inset 0 0 0 1px var(--ui-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   transition: color .6s ease, background .6s ease;
 }
 .spc-x { right: 14px; width: 40px; font-size: 16px; }
+.spc-shuffle { right: 62px; width: 40px; display: grid; place-items: center; }
+.spc.focusing .spc-shuffle { opacity: 0; pointer-events: none; }
+.spc-shuffle:active svg { transform: rotate(180deg); transition: transform .3s ease; }
 .spc-back { left: 14px; padding: 0 16px; font-size: 13px; letter-spacing: .06em; }
 .spc-back[hidden] { display: none; }
 .spc-hint { position: absolute; left: 0; right: 0; top: calc(var(--safe-t) + 66px); margin: 0; text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--cap-2); transition: opacity 1s ease; pointer-events: none; }
@@ -958,7 +961,7 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
 <div id="app">
   <header class="topbar">
     <button class="icon-btn" id="btn-space" aria-label="デジタルギャラリー">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5 16l.5 1.3 1.3.5-1.3.5L5 19.6l-.5-1.3-1.3-.5 1.3-.5z"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.5" cy="12.5" r="5.6"/><ellipse cx="11.5" cy="12.5" rx="10.2" ry="3.3" transform="rotate(-22 11.5 12.5)"/><path d="M19.6 2.6l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45z" fill="currentColor" stroke="none"/></svg>
     </button>
     <div class="title">
       <h1 id="title">マイシェルフ</h1>
@@ -7358,11 +7361,75 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
     const r = NS.data.rng(4242);
     const stars = Array.from({ length: 260 }, () => ({ x: r(), y: r(), l: Math.floor(r() * 3), s: 0.4 + r() * 1.3, ph: r() * 6.3, sp: 0.6 + r() * 1.6 }));
     const motes = Array.from({ length: 46 }, () => ({ x: r(), y: r(), s: 1 + r() * 2.6, vx: (r() - 0.5) * 0.004, vy: -0.002 - r() * 0.004, ph: r() * 6.3 }));
+    // WHITE VOID の霧：大きくやわらかい塊が、ゆっくり流れて重なる
+    const fogs = Array.from({ length: 11 }, (_, i) => ({ x: r(), y: r(), rr: 0.35 + r() * 0.4, sx: 0.006 + r() * 0.01, sy: 0.004 + r() * 0.008, ph: r() * 6.3, dark: i % 3 !== 0 }));
+    // DARK MATTER のブラックホール：降着円盤の粒（内側ほど速く回る）
+    const disk = Array.from({ length: 1100 }, () => { const rr = 1.2 + Math.pow(r(), 1.7) * 2.6; return { rr, th: r() * 6.283, w: 0.9 / Math.pow(rr, 1.5), s: 0.6 + r() * 1.5, h: r() }; });
     const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     size();
     const wrap = (v) => ((v % 1) + 1) % 1;
+    let lastT = 0;
+    function blackHole(t, cam) {
+      const dt = Math.min(0.05, t - lastT); lastT = t;
+      const R = Math.min(W, H) * 0.12;
+      const cx = W / 2 - cam.x * 0.03, cy = H * 0.47 - cam.y * 0.03;
+      const tilt = -0.2, ca = Math.cos(tilt), sa = Math.sin(tilt), flat = 0.26;
+      ctx.globalCompositeOperation = 'lighter';
+      // まわりの淡い光
+      let g = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 6);
+      g.addColorStop(0, 'rgba(255,170,110,.16)'); g.addColorStop(0.25, 'rgba(160,100,255,.1)'); g.addColorStop(0.6, 'rgba(90,60,200,.04)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 6, 0, 6.283); ctx.fill();
+      // 円盤のぼんやりした光の帯
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.scale(1, flat);
+      g = ctx.createRadialGradient(0, 0, R * 1.1, 0, 0, R * 3.6);
+      g.addColorStop(0, 'rgba(255,200,140,.3)'); g.addColorStop(0.35, 'rgba(240,130,90,.14)'); g.addColorStop(0.7, 'rgba(150,90,230,.06)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R * 3.6, 0, 6.283); ctx.fill(); ctx.restore();
+      const pts = (front) => {
+        for (const p of disk) {
+          if (front) p.th += p.w * dt * 1.4;
+          const sn = Math.sin(p.th), cs = Math.cos(p.th);
+          if ((sn > 0) !== front) continue;
+          const x0 = cs * p.rr * R, y0 = sn * p.rr * R * flat;
+          const x = cx + x0 * ca - y0 * sa, y = cy + x0 * sa + y0 * ca;
+          // 近づいてくる側（左）が明るく見える
+          const boost = 0.55 + 0.45 * (-cs);
+          const hot = 1 - (p.rr - 1.25) / 2.4;
+          const a = (0.22 + 0.7 * hot) * boost;
+          ctx.fillStyle = `rgba(${Math.round(255)},${Math.round(150 + 90 * hot)},${Math.round(120 + 120 * hot * p.h)},${a.toFixed(3)})`;
+          ctx.fillRect(x, y, p.s, p.s);
+        }
+      };
+      pts(false);
+      // 光子リング（重力で曲げられた、円盤の向こう側の光）
+      ctx.lineWidth = R * 0.12;
+      g = ctx.createLinearGradient(cx - R * 1.4, cy, cx + R * 1.4, cy);
+      g.addColorStop(0, 'rgba(255,214,170,.55)'); g.addColorStop(1, 'rgba(200,150,255,.25)');
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.12, R * 1.08, tilt, 0, 6.283); ctx.stroke();
+      // 中心の闇
+      ctx.globalCompositeOperation = 'source-over';
+      g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.05);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, 6.283); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      pts(true);
+    }
+    function fog(t, cam) {
+      ctx.globalCompositeOperation = 'source-over';
+      for (const f of fogs) {
+        const x = (wrap(f.x + Math.sin(t * f.sx + f.ph) * 0.18 + t * f.sx * 0.4) * 1.6 - 0.3) * W - cam.x * 0.08;
+        const y = (f.y + Math.cos(t * f.sy + f.ph) * 0.12) * H - cam.y * 0.08;
+        const R = f.rr * Math.max(W, H);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        if (f.dark) { g.addColorStop(0, 'rgba(160,158,154,.42)'); g.addColorStop(0.5, 'rgba(184,182,178,.2)'); }
+        else { g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.55, 'rgba(255,255,255,.4)'); }
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2);
+      }
+    }
     function draw(t, cam, theme) {
       ctx.clearRect(0, 0, W, H);
+      if (theme === 'white') fog(t, cam);
+      if (theme === 'dark') blackHole(t, cam); else lastT = t;
       if (theme === 'space') {
         ctx.globalCompositeOperation = 'lighter';
         for (const s of stars) {
@@ -7406,6 +7473,7 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
       <div class="spc-ui">
         <button class="spc-x" data-spc="close" aria-label="ギャラリーを閉じる">✕</button>
         <button class="spc-back" data-spc="back" hidden>‹ 戻る</button>
+        <button class="spc-shuffle" data-spc="shuffle" aria-label="シャッフル" title="シャッフル"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
         <p class="spc-hint">スワイプで移動 ・ ピンチで拡大 ・ 缶をタップ</p>
         <div class="spc-themes" role="tablist">${Object.entries(THEMES).map(([k, p]) =>
           `<button class="spc-theme" data-theme="${k}" role="tab" aria-selected="${themeKey() === k}" title="${p.sub}"><i></i>${p.label}</button>`).join('')}</div>
@@ -7421,24 +7489,57 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
     const baseH = () => clamp(Math.min(W, H) * 0.3, 110, 200);     // 手前の層での缶の高さ（拡大率 1 のとき）
     const cols = Math.max(3, Math.round(Math.sqrt(N * 1.6)));
     const SX = 1.0, SY = 1.25;                                     // 格子の間隔（缶の高さを 1 とした単位）
-    const nodes = items.map((it, i) => {
+    // 置き場所（格子のマス）と奥行きを先に作り、缶への割り当てはシャッフルできるようにする
+    const slots = Array.from({ length: N }, (_, i) => {
       const row = Math.floor(i / cols), col = i % cols;
-      const depth = [0, 0.45, 0.85][(i * 7 + row * 2) % 3];       // 手前・中・奥を混ぜる
+      return {
+        x: (col - (cols - 1) / 2 + (row % 2 ? 0.5 : 0) + (rng() - 0.5) * 0.35) * SX,
+        y: (row - (Math.ceil(N / cols) - 1) / 2 + (rng() - 0.5) * 0.3) * SY,
+        depth: [0, 0.45, 0.85][(i * 7 + row * 2) % 3],               // 手前・中・奥を混ぜる
+      };
+    });
+    const shuffled = () => { const a = slots.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const perm0 = shuffled();   // 開くたびに配置が変わる（いつも同じ缶が奥にならないように）
+    const nodes = items.map((it, i) => {
+      const sl = slots[perm0[i]], depth = sl.depth;
       const el = document.createElement('button');
       el.className = 'spc-can'; el.dataset.id = it.id;
       el.setAttribute('aria-label', `${it.name}${it.brewery ? '（' + it.brewery + '）' : ''}`);
       el.innerHTML = `<img src="${esc(it.url || '')}" alt="" draggable="false">`;
       if (!it.url && it.load) it.load().then((u) => { if (u) el.querySelector('img').src = u; });
-      el.style.zIndex = String(Math.round((1 - depth) * 10));
-      if (depth > 0.7) el.classList.add('far'); else if (depth > 0.3) el.classList.add('mid');
+      setDepthClass(el, depth);
       world.appendChild(el);
       return {
         it, el, depth,
-        x: (col - (cols - 1) / 2 + (row % 2 ? 0.5 : 0) + (rng() - 0.5) * 0.35) * SX,
-        y: (row - (Math.ceil(N / cols) - 1) / 2 + (rng() - 0.5) * 0.3) * SY,
+        x: sl.x, y: sl.y,
         ph: rng() * 6.283, sp: 0.5 + rng() * 0.45, amp: 0.035 + rng() * 0.03, rot: (rng() - 0.5) * 2.4,
       };
     });
+    function setDepthClass(el, depth) {
+      el.style.zIndex = String(Math.round((1 - depth) * 10));
+      el.classList.toggle('far', depth > 0.7); el.classList.toggle('mid', depth > 0.3 && depth <= 0.7);
+    }
+    /* シャッフル：全部の缶の置き場所と奥行きを入れ替える。少しずつ時間をずらして、空間の中を泳ぐように移る */
+    let shuf = null;
+    function shuffle() {
+      if (focus) unfocus();
+      const perm = shuffled();
+      nodes.forEach((n, i) => { const sl = slots[perm[i]]; n.f = { x: n.x, y: n.y, d: n.depth }; n.to = { x: sl.x, y: sl.y, d: sl.depth }; n.delay = Math.random() * 0.35; n.swapped = false; });
+      shuf = { t0: performance.now(), ms: 1500 };
+    }
+    function stepShuffle(now) {
+      if (!shuf) return;
+      let all = true;
+      for (const n of nodes) {
+        const k = clamp(((now - shuf.t0) / shuf.ms - n.delay) / 0.65, 0, 1), e = ease(k);
+        if (k < 1) all = false;
+        n.x = n.f.x + (n.to.x - n.f.x) * e; n.y = n.f.y + (n.to.y - n.f.y) * e;
+        // 奥行きは弧を描くように：いったん奥へ沈んでから新しい層へ
+        n.depth = n.f.d + (n.to.d - n.f.d) * e + Math.sin(Math.PI * e) * 0.25;
+        if (!n.swapped && k > 0.5) { n.swapped = true; setDepthClass(n.el, n.to.d); }
+      }
+      if (all) { nodes.forEach((n) => { n.depth = n.to.d; }); shuf = null; }
+    }
     const rows = Math.ceil(N / cols);
     const bounds = { x: (cols / 2 + 0.5) * SX, y: (rows / 2 + 0.3) * SY };
 
@@ -7476,6 +7577,7 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
         cam.y = clamp(cam.y + vel.y * dt * 60, -bounds.y, bounds.y);
         vel.x *= Math.pow(0.9, dt * 60); vel.y *= Math.pow(0.9, dt * 60);
       }
+      stepShuffle(now);
       for (const n of nodes) {
         const p = project(n, t);
         // 画面の外は描かない（動きを軽く保つ）
@@ -7575,7 +7677,7 @@ body[data-shelf="cube"] .can-back { opacity: .35; }
     }, { passive: false });
     root.addEventListener('click', (e) => {
       const b = e.target.closest('[data-spc]');
-      if (b) { b.dataset.spc === 'close' ? close() : unfocus(); return; }
+      if (b) { const a = b.dataset.spc; a === 'close' ? close() : a === 'shuffle' ? shuffle() : unfocus(); return; }
       const th = e.target.closest('.spc-theme');
       if (th) {
         NS.settings.space = th.dataset.theme; NS.data.saveSettings();
