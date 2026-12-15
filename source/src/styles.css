@@ -648,7 +648,7 @@ body[data-shelf="industrial"] .pillar { display: none; }
 body[data-shelf="industrial"] .glow { opacity: calc(.45 * var(--glow-o, 1)); }
 body[data-shelf="industrial"] .film { opacity: calc(.08 * var(--film-o, 1)); }
 
-/* ---------- ART CUBE：白い壁のニッチと、オークの厚い棚板（実写） ---------- */
+/* ---------- WHITE WALL：白い壁のニッチと、オークの厚い棚板（実写） ---------- */
 body[data-shelf="cube"] { --p-shade: .45; --p-cglow: .4; --p-cglow-rgb: 255, 246, 232; }
 body[data-shelf="cube"] .shelf-viewport { background: #e9e8e5; }
 body[data-shelf="cube"] .wall {

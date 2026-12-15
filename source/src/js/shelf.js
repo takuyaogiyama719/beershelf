@@ -43,7 +43,7 @@
       // 横幅に N 本がちょうど収まる缶の幅（左右の柱と余白を除く）。間隔は缶幅の 9%
       const inner = vpW - pillarW * 2;
       const pitch = Math.floor(inner / (N + 0.6));
-      // 缶どうしの間隔は缶幅の約13%。ART CUBE は区画ごとに見せるので、間を広く取る
+      // 缶どうしの間隔は缶幅の約13%。WHITE WALL は少しゆったり並べる
       const spread = NS.presets && NS.presets.shelfKey() === 'cube' ? 1.3 : 1.13;
       const canW = Math.round(pitch / spread);
       const gap = pitch - canW;

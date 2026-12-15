@@ -44,7 +44,7 @@
         ${cansRow(12, 18, 12, 17, 11, 6)}${cansRow(44, 18, 12, 17, 11, 6)}`),
     },
     cube: {
-      label: 'ART CUBE', sub: '白い壁のニッチと、オークの棚板',
+      label: 'WHITE WALL', sub: '白い壁のニッチと、オークの棚板',
       defaults: { light: 'bright' },   // 1段の本数は変えない（段の組み方＝並びを崩さないため）
       // 照明：缶ひとつにつき 1 灯（棚の区画の真上）
       spot: { mode: 'even', inner: '255,250,240', outer: '255,244,228', a: 0.2 },
