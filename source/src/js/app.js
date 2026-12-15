@@ -945,6 +945,11 @@
     root.setProperty('--tex-pillar', `url(${t.pillar})`);
     const ph = NS.assets.photo;
     if (ph) ['band', 'mid', 'board', 'pillar'].forEach((k) => root.setProperty('--ph-' + k, `url(${ph[k]})`));
+    // ほかのプリセットの実写素材（--pp-white-band など）
+    const pp = NS.assets.presetPhoto || {};
+    Object.entries(pp).forEach(([p, set]) => Object.entries(set).forEach(([k, v]) => {
+      if (typeof v === 'string') root.setProperty(`--pp-${p}-${k}`, `url(${v})`);
+    }));
   }
 
   function init() {

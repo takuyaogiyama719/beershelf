@@ -44,7 +44,7 @@
       const inner = vpW - pillarW * 2;
       const pitch = Math.floor(inner / (N + 0.6));
       // 缶どうしの間隔は缶幅の約13%。ART CUBE は区画ごとに見せるので、間を広く取る
-      const spread = NS.presets && NS.presets.shelfKey() === 'cube' ? 1.45 : 1.13;
+      const spread = NS.presets && NS.presets.shelfKey() === 'cube' ? 1.55 : 1.13;
       const canW = Math.round(pitch / spread);
       const gap = pitch - canW;
       const canH = Math.round(canW / NS.canArt.ASPECT);           // 350ml 缶の比率（缶の縦横比は本数に関係なく一定）
